@@ -182,6 +182,24 @@ function validateSkill(skillDir: string, skillName: string, errors: string[]): v
   }
 }
 
+function findStraySkillFiles(dir: string, errors: string[]): void {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === '.git' || entry.name === 'node_modules') {
+      continue;
+    }
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (fullPath === SKILLS_DIR) {
+        continue;
+      }
+      findStraySkillFiles(fullPath, errors);
+    } else if (entry.isFile() && entry.name === 'SKILL.md') {
+      const rel = path.relative(REPO_ROOT, fullPath);
+      errors.push(`${rel}: unexpected SKILL.md outside skills/ (importers like magpie scan recursively; rename templates to e.g. SKILL.md.tmpl).`);
+    }
+  }
+}
+
 function main(): void {
   if (!existsSync(SKILLS_DIR) || !statSync(SKILLS_DIR).isDirectory()) {
     console.error('Error: skills/ directory does not exist.');
@@ -189,6 +207,7 @@ function main(): void {
   }
 
   const errors: string[] = [];
+  findStraySkillFiles(REPO_ROOT, errors);
   const entries = readdirSync(SKILLS_DIR, { withFileTypes: true }).filter(
     (entry) => !entry.name.startsWith('.'),
   );

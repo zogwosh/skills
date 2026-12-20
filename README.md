@@ -13,8 +13,8 @@
 │       ├── scripts/           # 可选：辅助脚本（需自包含）
 │       └── assets/            # 可选：模板与静态资源
 ├── templates/
-│   └── skill-template/        # 新建 skill 的起点模板
-│       └── SKILL.md
+│   └── skill-template/        # 新建 skill 的起点模板（用 .tmpl 后缀避免被 magpie 扫描）
+│       └── SKILL.md.tmpl
 ├── scripts/
 │   └── validate.ts            # TypeScript 校验脚本（Node 26 LTS 原生运行）
 └── .github/workflows/
@@ -29,10 +29,11 @@
 
 ## 新增 Skill
 
-1. 复制模板到 `skills/`：
+1. 复制模板到 `skills/` 并去掉 `.tmpl` 后缀：
 
    ```bash
    cp -r templates/skill-template skills/<your-skill-name>
+   mv skills/<your-skill-name>/SKILL.md.tmpl skills/<your-skill-name>/SKILL.md
    ```
 
 2. 修改 `SKILL.md` 的 frontmatter：
