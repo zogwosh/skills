@@ -40,6 +40,18 @@ When adding a new lint or static check:
    - Many legacy violations → propose `warn`, scoped override (new/changed files), or a separate cleanup task.
 3. Verify the rule **actually fails** on the bad pattern from the conversation (or a minimal reproduction) and **passes** on the fixed pattern.
 
+## L5 Skill Design Checklist (Progressive Disclosure)
+
+When a lesson escalates to **L5** (reusable skill):
+
+1. **Invoke `skill-creator` first** if it is available in the current environment; do not duplicate its full guide here or use `../` cross-skill links.
+2. If `skill-creator` is not installed, enforce the minimum three-layer split:
+   - **Frontmatter (`name`, `description`)**: state what the skill does + when to trigger (+ key domain terms / non-triggers). No workflow steps in `description`.
+   - **`SKILL.md` body**: keep lean (core workflow, decision rules, conditional pointers only; avoid long post-mortem prose).
+   - **`references/` / `scripts/` / `assets/`**: move branch-specific details, long examples/tables, and deterministic commands here, linked 1 level deep with explicit "read when..." conditions.
+3. **Updating an existing skill**: prefer adding or tightening a `references/` file over appending paragraphs to `SKILL.md`.
+4. **Stay portable**: keep the skill directory self-contained (no `../`, no harness-private paths, no secrets) and run the repo validator if available.
+
 ## Proposal Template
 
 Use this compact format when proposing lessons to the user:

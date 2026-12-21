@@ -1,11 +1,11 @@
 ---
 name: skill-template
-description: Briefly describe what this skill does and when an agent should trigger it.
+description: State what this skill does and when an agent should trigger it (plus boundaries if easily confused with another skill). Do not put workflow steps here.
 ---
 
 # Skill Title
 
-Describe the concise workflow and decision rules here.
+Keep this file concise (core workflow, decision rules, and conditional pointers only).
 
 ## When to use
 
@@ -17,6 +17,8 @@ Describe the concise workflow and decision rules here.
 1. Step 1
 2. Step 2
 
-## References
+## Resources (Load on Demand)
 
-Keep detailed docs or schemas in `references/` and link them relatively (avoid `../`).
+- Move detailed guides, schemas, checklists, or long examples into `references/` and link them 1 level deep with an explicit loading condition (e.g., "Read `references/<topic>.md` when ...").
+- Move repeated deterministic commands into `scripts/`.
+- Avoid `../` links outside this skill directory; reference sibling skills by name instead.
