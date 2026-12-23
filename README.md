@@ -26,6 +26,7 @@
 | Skill | 说明 |
 | :--- | :--- |
 | [`capture-lesson`](skills/capture-lesson/SKILL.md) | 根据会话上下文总结问题与根因，并按 L1–L5 阶梯（优先 lint / 静态校验）提出最小化防复发方案；升级到 L5 时联动 `skill-creator`。 |
+| [`coding-mode`](skills/coding-mode/SKILL.md) | 在实现或修改代码时按三条约束工作：保证不留下兼容旧代码的实现、不写注释、从根源解决问题。 |
 | [`skill-creator`](skills/skill-creator/SKILL.md) | 按渐进式披露（trigger metadata → 精简 `SKILL.md` → 按需加载 `references/` / `scripts/` / `assets/`）设计、创建或重构可复用 Agent Skill。 |
 
 ## 新增 Skill
